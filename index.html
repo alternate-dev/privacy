@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PRIVACY</title>
+<style>
+  :root{
+    --bg: #050506;
+    --bg-elev: #09090b;
+    --glass-bg: linear-gradient(145deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02));
+    --glass-bg-strong: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.035));
+    --glass-input: rgba(255,255,255,0.045);
+    --glass-border: rgba(255,255,255,0.12);
+    --glass-border-strong: rgba(255,255,255,0.24);
+    --glass-rim: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.04);
+    --shadow-deep: 0 24px 64px -16px rgba(0,0,0,0.78), 0 4px 16px -4px rgba(0,0,0,0.55);
+    --txt: #ffffff;
+    --silver: #d4d4d8;
+    --ash: #8e8e93;
+    --muted: #636366;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --radius-pill: 999px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:dark}
+  body{
+    margin:0;
+    min-height:100dvh;
+    background:var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+    overscroll-behavior-y:contain;
+    padding:calc(16px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom));
+  }
+
+  /* =========================================================
+     AMBIENT MONOCHROME LIQUID LIGHT CAUSTICS + NOISE GRAIN
+     ========================================================= */
+  .ambient{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+    pointer-events:none;
+    background:radial-gradient(circle at 50% 0%, #141418 0%, #050506 68%);
+  }
+  .orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:0.42;
+    will-change:transform;
+  }
+  .orb-1{
+    width:52vw;height:52vw;max-width:680px;max-height:680px;
+    top:-18%;left:-10%;
+    background:radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(180,180,190,0.06) 48%, transparent 72%);
+    animation:drift1 24s ease-in-out infinite alternate;
+  }
+  .orb-2{
+    width:46vw;height:46vw;max-width:600px;max-height:600px;
+    bottom:-16%;right:-12%;
+    background:radial-gradient(circle, rgba(220,220,230,0.18) 0%, rgba(120,120,130,0.05) 52%, transparent 74%);
+    animation:drift2 28s ease-in-out infinite alternate;
+  }
+  .orb-3{
+    width:34vw;height:34vw;max-width:440px;max-height:440px;
+    top:38%;left:42%;
+    background:radial-gradient(circle, rgba(255,255,255,0.11) 0%, transparent 70%);
+    animation:drift3 20s ease-in-out infinite alternate;
+  }
+  @keyframes drift1{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    100%{transform:translate3d(10%,8%,0) scale(1.12)}
+  }
+  @keyframes drift2{
+    0%{transform:translate3d(0,0,0) scale(1.05)}
+    100%{transform:translate3d(-12%,-9%,0) scale(0.95)}
+  }
+  @keyframes drift3{
+    0%{transform:translate3d(-6%,4%,0) scale(0.92)}
+    100%{transform:translate3d(8%,-6%,0) scale(1.1)}
+  }
+
+  /* Ultra-fine film grain for tactile liquid glass refraction */
+  .grain{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    opacity:0.045;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* =========================================================
+     LAYOUT CONTAINER & FLOATING LIQUID GLASS TOPBAR
+     ========================================================= */
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    position:relative;
+  }
+
+  .topbar{
+    position:sticky;
+    top:calc(12px + env(safe-area-inset-top));
+    z-index:40;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:12px 16px;
+    margin-bottom:28px;
+    border-radius:var(--radius-pill);
+    background:linear-gradient(145deg, rgba(24,24,28,0.72), rgba(10,10,12,0.58));
+    backdrop-filter:blur(28px) saturate(120%);
+    -webkit-backdrop-filter:blur(28px) saturate(120%);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--glass-rim), 0 18px 40px -14px rgba(0,0,0,0.75);
+  }
+
+  .brandWrap{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    padding-left:6px;
+    user-select:none;
+  }
+  .statusDot{
+    width:8px;height:8px;border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 10px rgba(255,255,255,0.85), 0 0 20px rgba(255,255,255,0.35);
+    flex-shrink:0;
+  }
+  .privacyLogo{
+    margin:0;
+    font-weight:800;
+    font-size:17px;
+    letter-spacing:0.28em;
+    color:var(--txt);
+    line-height:1;
+    text-transform:uppercase;
+  }
+
+  .topActions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:1;
+    justify-content:flex-end;
+    min-width:0;
+  }
+
+  .searchWrap{
+    position:relative;
+    width:240px;
+    max-width:100%;
+    transition:width .25s var(--ease);
+  }
+  .searchWrap[hidden]{display:none}
+  .searchIcon{
+    position:absolute;
+    left:13px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--ash);
+    pointer-events:none;
+    display:flex;
+  }
+  .searchInp{
+    width:100%;
+    height:40px;
+    padding:0 34px 0 36px;
+    border-radius:var(--radius-pill);
+    border:1px solid rgba(255,255,255,0.1);
+    background:rgba(255,255,255,0.05);
+    color:var(--txt);
+    font:inherit;
+    font-size:13.5px;
+    outline:none;
+    transition:border-color .2s, background .2s, box-shadow .2s;
+  }
+  .searchInp::placeholder{color:var(--muted)}
+  .searchInp:focus{
+    border-color:rgba(255,255,255,0.34);
+    background:rgba(255,255,255,0.085);
+    box-shadow:0 0 0 3px rgba(255,255,255,0.06);
+  }
+  .searchClear{
+    position:absolute;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    width:24px;height:24px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.12);
+    color:var(--silver);
+    display:grid;place-items:center;
+    cursor:pointer;
+    font-size:13px;
+    line-height:1;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .15s, background .15s;
+  }
+  .searchClear.show{opacity:1;pointer-events:auto}
+  .searchClear:hover{background:rgba(255,255,255,0.22);color:#fff}
+
+  /* =========================================================
+     LIQUID GLASS BUTTONS & PANELS
+     ========================================================= */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    font:inherit;
+    font-size:13.5px;
+    font-weight:500;
+    border-radius:var(--radius-pill);
+    border:1px solid var(--glass-border);
+    background:var(--glass-bg);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    color:var(--txt);
+    padding:10px 18px;
+    cursor:pointer;
+    box-shadow:var(--glass-rim);
+    transition:transform .16s var(--ease), background .2s, border-color .2s, box-shadow .2s, opacity .2s;
+    touch-action:manipulation;
+    user-select:none;
+    white-space:nowrap;
+  }
+  .btn:hover:not(:disabled){
+    border-color:var(--glass-border-strong);
+    background:var(--glass-bg-strong);
+  }
+  .btn:active:not(:disabled){transform:scale(0.97)}
+  .btn:focus-visible{outline:2px solid rgba(255,255,255,0.65);outline-offset:2px}
+  .btn:disabled{opacity:0.42;cursor:not-allowed}
+
+  /* Primary Liquid Silver / Frosted White Pill */
+  .btn.primary{
+    background:linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+    color:#050506;
+    border-color:rgba(255,255,255,0.85);
+    font-weight:600;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 8px 24px -6px rgba(255,255,255,0.28);
+  }
+  .btn.primary:hover:not(:disabled){
+    background:linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 12px 28px -6px rgba(255,255,255,0.38);
+  }
+
+  .btn.ghost{
+    background:transparent;
+    border-color:transparent;
+    box-shadow:none;
+    color:var(--silver);
+    backdrop-filter:none;
+  }
+  .btn.ghost:hover:not(:disabled){
+    background:rgba(255,255,255,0.07);
+    border-color:rgba(255,255,255,0.1);
+    color:#fff;
+  }
+
+  .btn.tiny{font-size:12.5px;padding:7px 13px}
+  .btn.wide{width:100%;padding:13px 20px;font-size:14.5px}
+  .btn.icon{
+    width:44px;height:44px;padding:0;
+    border-radius:var(--radius-sm);
+    flex-shrink:0;
+  }
+  .btn.danger{
+    color:var(--silver);
+    border-color:rgba(255,255,255,0.14);
+  }
+  .btn.danger:hover:not(:disabled){
+    color:#fff;
+    border-color:rgba(255,255,255,0.35);
+    background:rgba(255,255,255,0.11);
+  }
+
+  .panel{
+    background:var(--glass-bg);
+    backdrop-filter:blur(28px) saturate(120%);
+    -webkit-backdrop-filter:blur(28px) saturate(120%);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius-lg);
+    padding:22px;
+    box-shadow:var(--glass-rim), var(--shadow-deep);
+  }
+  .panel.tight{padding:18px 20px}
+
+  /* =========================================================
+     DASHBOARD SECTION
+     ========================================================= */
+  .sectionHead{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin:0 4px 18px;
+  }
+  .sectionLeft{display:flex;align-items:center;gap:10px}
+  .sectionRight{display:flex;align-items:center;gap:8px}
+  .panelTitle{font-size:15px;font-weight:600;letter-spacing:-0.01em;color:var(--txt)}
+  .panelTitle.sm{
+    font-size:11px;
+    font-weight:600;
+    color:var(--ash);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+  }
+  .count{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:24px;height:22px;padding:0 8px;
+    border-radius:var(--radius-pill);
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+    font-size:11.5px;font-weight:600;color:var(--silver);
+  }
+
+  .layoutToggle{
+    display:none;
+    width:36px;height:36px;padding:0;
+    border-radius:10px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:20px;
+  }
+  @media(max-width:960px){
+    .grid{grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px}
+  }
+
+  /* =========================================================
+     MONOCHROME LIQUID GLASS CREDIT CARD (DASHBOARD & 3D STAGE)
+     ========================================================= */
+  .glassCard{
+    position:relative;
+    width:100%;
+    aspect-ratio:1.586;
+    border-radius:18px;
+    padding:18px 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    color:#fff;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.34),
+      inset 0 -1px 0 rgba(255,255,255,0.06),
+      0 22px 44px -16px rgba(0,0,0,0.82);
+    user-select:none;
+    --mx:50%;
+    --my:50%;
+  }
+
+  /* Visa: Smoked Titanium Glass */
+  .glassCard.visa{
+    background:
+      radial-gradient(120% 90% at 15% 0%, rgba(255,255,255,0.18) 0%, transparent 52%),
+      linear-gradient(135deg, rgba(64,66,74,0.88) 0%, rgba(28,29,34,0.92) 48%, rgba(14,14,17,0.96) 100%);
+  }
+  .glassCard.visa::before{
+    content:"";
+    position:absolute;
+    inset:-40%;
+    background:linear-gradient(115deg, transparent 36%, rgba(255,255,255,0.13) 47%, rgba(255,255,255,0.03) 53%, transparent 64%);
+    pointer-events:none;
+  }
+
+  /* Mastercard: Obsidian Velvet Glass */
+  .glassCard.mastercard{
+    background:
+      radial-gradient(110% 85% at 88% 8%, rgba(255,255,255,0.14) 0%, transparent 56%),
+      linear-gradient(140deg, rgba(32,32,36,0.92) 0%, rgba(14,14,16,0.96) 55%, rgba(6,6,8,0.99) 100%);
+  }
+  .glassCard.mastercard::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 20% 90%, rgba(255,255,255,0.08), transparent 55%);
+    pointer-events:none;
+  }
+
+  /* Dynamic pointer-tracking liquid specular sheen */
+  .glassCard::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle 220px at var(--mx) var(--my), rgba(255,255,255,0.22), transparent 65%);
+    opacity:0;
+    transition:opacity .25s ease;
+    pointer-events:none;
+  }
+  @media(hover:hover){
+    .glassCard:hover::after{opacity:1}
+  }
+
+  /* Dashboard interactive miniCard */
+  .miniCard{
+    cursor:pointer;
+    transition:transform .28s var(--ease), box-shadow .28s var(--ease), border-color .25s;
+    animation:cardIn .42s var(--ease) both;
+    animation-delay:calc(var(--i, 0) * 45ms);
+  }
+  @keyframes cardIn{
+    from{opacity:0;transform:translateY(14px) scale(0.97)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  @media(hover:hover){
+    .miniCard:hover{
+      transform:translateY(-6px) scale(1.012);
+      border-color:rgba(255,255,255,0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.44),
+        0 30px 54px -16px rgba(0,0,0,0.9);
+    }
+  }
+  .miniCard:active{transform:scale(0.98)}
+
+  .cardTop{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+    z-index:1;
+  }
+  .chipGroup{
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+  .emvChip{width:36px;height:26px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.45))}
+  .nfcIcon{width:16px;height:16px;opacity:0.55}
+
+  .vWord{
+    font-family:Georgia,"Times New Roman",serif;
+    font-style:italic;
+    font-weight:900;
+    font-size:18px;
+    letter-spacing:0.06em;
+    color:rgba(255,255,255,0.94);
+    text-shadow:0 1px 8px rgba(255,255,255,0.22);
+  }
+  .mcMark{display:block;width:38px;height:24px}
+
+  .cardNum{
+    position:relative;
+    z-index:1;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    font-size:clamp(14px, 1.55vw, 17px);
+    letter-spacing:0.12em;
+    color:rgba(255,255,255,0.95);
+    text-shadow:0 1px 4px rgba(0,0,0,0.55);
+    white-space:nowrap;
+  }
+  .cardNum.lg{
+    font-size:clamp(16px, 2vw, 20px);
+    letter-spacing:0.14em;
+  }
+
+  .cardFoot{
+    position:relative;
+    z-index:1;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:12px;
+  }
+  .cardMeta{min-width:0}
+  .cardLbl{
+    display:block;
+    font-size:8.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.5);
+    margin-bottom:3px;
+  }
+  .cardVal{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.07em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.92);
+    max-width:170px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+
+  /* Empty State */
+  .empty{
+    display:none;
+    text-align:center;
+    padding:64px 20px;
+    border-radius:var(--radius-lg);
+    background:var(--glass-bg);
+    border:1px dashed rgba(255,255,255,0.14);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+  }
+  .empty.show{display:block}
+  .emptyIcon{
+    width:72px;height:48px;
+    margin:0 auto 16px;
+    color:var(--ash);
+    opacity:0.6;
+  }
+  .empty h3{margin:0 0 6px;font-size:16px;font-weight:600;color:var(--txt)}
+  .empty p{margin:0 0 20px;font-size:13.5px;color:var(--ash)}
+
+  /* =========================================================
+     3D FLIP CARD STAGE (USED IN BOTH FORM PREVIEW & DETAIL)
+     ========================================================= */
+  .cardStage{
+    perspective:1300px;
+    width:100%;
+  }
+  .flip{
+    position:relative;
+    width:100%;
+    aspect-ratio:1.586;
+    transform-style:preserve-3d;
+    transition:transform .68s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor:pointer;
+    border-radius:20px;
+    touch-action:manipulation;
+  }
+  .flip.on{transform:rotateY(180deg)}
+  .face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    border-radius:20px;
+  }
+  .face.back{
+    transform:rotateY(180deg);
+    padding:0;
+    justify-content:flex-start;
+  }
+  .stripe{
+    height:44px;
+    margin-top:22px;
+    width:100%;
+    background:linear-gradient(180deg, #000 0%, #141418 50%, #000 100%);
+    border-top:1px solid rgba(255,255,255,0.08);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .cvvBand{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:16px 20px;
+  }
+  .sigStrip{
+    flex:1;
+    height:34px;
+    border-radius:6px;
+    background:repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.08) 6px,
+      rgba(255,255,255,0.03) 6px,
+      rgba(255,255,255,0.03) 12px
+    );
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .cvvWrap{display:flex;align-items:center;gap:8px}
+  .cvvLabel{font-size:10px;letter-spacing:0.14em;color:rgba(255,255,255,0.55)}
+  .cvvBox{
+    background:rgba(255,255,255,0.92);
+    color:#050506;
+    font-family:"SF Mono",ui-monospace,Menlo,monospace;
+    font-weight:700;
+    font-size:14px;
+    padding:6px 14px;
+    border-radius:7px;
+    letter-spacing:0.18em;
+    box-shadow:0 2px 10px rgba(0,0,0,0.4);
+  }
+  .backFoot{
+    margin-top:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px 18px;
+    position:relative;
+    z-index:1;
+  }
+  .micro{
+    font-size:9.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.45);
+  }
+
+  .stageBar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:14px;
+    padding:0 4px;
+  }
+  .flipHint{font-size:12px;color:var(--ash);margin:0}
+
+  /* =========================================================
+     ADD CARD FORM (2-COL SPLIT ON PC, STACKED ON MOBILE)
+     ========================================================= */
+  .backBtn{margin-bottom:16px}
+  .formSplit{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr);
+    gap:24px;
+    align-items:start;
+  }
+  .previewCol{
+    position:sticky;
+    top:96px;
+  }
+  .panelHead{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .brandPick{
+    display:flex;
+    gap:6px;
+    padding:4px;
+    border-radius:var(--radius-pill);
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .brandBtn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:68px;
+    height:34px;
+    border-radius:var(--radius-pill);
+    border:1px solid transparent;
+    background:transparent;
+    color:var(--ash);
+    cursor:pointer;
+    padding:0 12px;
+    transition:all .2s var(--ease);
+    touch-action:manipulation;
+  }
+  .brandBtn.active{
+    background:rgba(255,255,255,0.15);
+    border-color:rgba(255,255,255,0.28);
+    color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .brandBtn .vWord{font-size:13px}
+
+  .field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;flex:1;min-width:0}
+  .field label{
+    font-size:11px;
+    font-weight:600;
+    color:var(--ash);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding-left:2px;
+  }
+  .row{display:flex;gap:8px}
+  .row2{display:flex;gap:14px}
+
+  .inp{
+    flex:1;
+    min-width:0;
+    height:44px;
+    font:inherit;
+    font-size:14.5px;
+    padding:0 14px;
+    border-radius:var(--radius-sm);
+    border:1px solid rgba(255,255,255,0.12);
+    background:var(--glass-input);
+    color:var(--txt);
+    outline:none;
+    transition:border-color .2s, background .2s, box-shadow .2s;
+  }
+  .inp::placeholder{color:var(--muted)}
+  .inp:focus{
+    border-color:rgba(255,255,255,0.42);
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 0 0 3px rgba(255,255,255,0.07);
+  }
+  select.inp{
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+    padding-right:32px;
+    cursor:pointer;
+  }
+  select.inp option{background:#121215;color:#fff}
+
+  .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:0.08em}
+  .hint{font-size:12px;color:var(--ash);padding-left:2px}
+  .hint.center{text-align:center;margin:10px 0 0;padding:0}
+  .hint.warn{color:#ffffff;font-weight:500}
+
+  /* =========================================================
+     CARD DETAIL VIEW (2-COL SHOWCASE ON PC, STACKED ON MOBILE)
+     ========================================================= */
+  .detailWrap{
+    display:grid;
+    grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr);
+    gap:24px;
+    align-items:start;
+  }
+  .infoCol{display:flex;flex-direction:column;gap:16px}
+
+  .infoList{display:flex;flex-direction:column;margin-top:10px}
+  .iRow{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:11px 8px;
+    margin:0 -8px;
+    border-bottom:1px solid rgba(255,255,255,0.07);
+    border-radius:10px;
+    font-size:13.5px;
+    transition:background .16s;
+  }
+  .iRow:last-child{border-bottom:none}
+  .iRow.copyable{cursor:pointer}
+  .iRow.copyable:hover{background:rgba(255,255,255,0.06)}
+  .iRow.copyable:active{background:rgba(255,255,255,0.1)}
+  .iRow .k{color:var(--ash);font-size:12.5px}
+  .iRow .vWrap{display:flex;align-items:center;gap:8px;min-width:0}
+  .iRow .v{
+    font-family:"SF Mono",ui-monospace,Menlo,monospace;
+    font-size:13px;
+    color:var(--txt);
+    text-align:right;
+    word-break:break-all;
+  }
+  .copyTag{
+    color:var(--muted);
+    display:inline-flex;
+    flex-shrink:0;
+    transition:color .16s;
+  }
+  .iRow.copyable:hover .copyTag{color:#fff}
+
+  .actionRow{display:flex;gap:10px;margin-top:14px}
+  .actionRow .btn{flex:1}
+
+  /* =========================================================
+     UPGRADED MONOCHROME SVG OTP GENERATOR
+     ========================================================= */
+  .otpHead{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .otpRingWrap{
+    position:relative;
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+  }
+  .otpSvg{
+    width:38px;height:38px;
+    transform:rotate(-90deg);
+  }
+  .otpTrack{fill:none;stroke:rgba(255,255,255,0.1);stroke-width:2.5}
+  .otpProgress{
+    fill:none;
+    stroke:#ffffff;
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-dasharray:100.53;
+    stroke-dashoffset:100.53;
+    transition:stroke-dashoffset .25s linear;
+  }
+  .otpRingTxt{
+    position:absolute;
+    font-size:10px;
+    font-weight:600;
+    color:var(--silver);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .otpDigits{
+    display:grid;
+    grid-template-columns:repeat(6, minmax(0, 1fr));
+    gap:8px;
+    margin:14px 0 16px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .otpDigits span{
+    display:grid;
+    place-items:center;
+    height:54px;
+    font-family:"SF Mono",ui-monospace,Menlo,monospace;
+    font-size:22px;
+    font-weight:700;
+    border-radius:12px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+    color:var(--muted);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);
+    transition:all .25s var(--ease);
+  }
+  .otpDigits.fresh span{
+    background:rgba(255,255,255,0.11);
+    border-color:rgba(255,255,255,0.38);
+    color:#ffffff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 0 18px -4px rgba(255,255,255,0.28);
+  }
+  .otpDigits.fresh:hover span{
+    border-color:rgba(255,255,255,0.58);
+  }
+
+  /* =========================================================
+     CUSTOM LIQUID GLASS CONFIRM MODAL
+     ========================================================= */
+  .modalBackdrop{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    background:rgba(0,0,0,0.68);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .22s ease;
+  }
+  .modalBackdrop.show{opacity:1;pointer-events:auto}
+  .modalCard{
+    width:100%;
+    max-width:380px;
+    padding:24px;
+    border-radius:var(--radius-lg);
+    background:linear-gradient(145deg, rgba(32,32,38,0.88), rgba(14,14,17,0.92));
+    backdrop-filter:blur(32px);
+    -webkit-backdrop-filter:blur(32px);
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow:var(--glass-rim), 0 32px 72px -12px rgba(0,0,0,0.9);
+    transform:scale(0.94) translateY(8px);
+    transition:transform .25s var(--ease);
+  }
+  .modalBackdrop.show .modalCard{transform:scale(1) translateY(0)}
+  .modalTitle{margin:0 0 8px;font-size:17px;font-weight:600;color:#fff}
+  .modalDesc{margin:0 0 22px;font-size:13.5px;line-height:1.5;color:var(--ash)}
+  .modalActions{display:flex;gap:10px}
+  .modalActions .btn{flex:1}
+
+  /* =========================================================
+     FLOATING GLASS PILL TOAST
+     ========================================================= */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 14px);
+    z-index:120;
+    padding:10px 18px;
+    border-radius:var(--radius-pill);
+    background:rgba(245,245,247,0.94);
+    color:#050506;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    box-shadow:0 16px 40px -8px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.5);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .22s ease, transform .26s var(--ease);
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%, 0)}
+
+  /* =========================================================
+     MOBILE EXCELLENCE (<= 680px)
+     ========================================================= */
+  @media(max-width:680px){
+    body{
+      padding:calc(12px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
+    }
+    .topbar{
+      top:calc(8px + env(safe-area-inset-top));
+      padding:10px 12px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+      border-radius:24px;
+    }
+    .privacyLogo{font-size:15px;letter-spacing:0.24em}
+    .topActions{gap:8px}
+    .searchWrap{
+      order:3;
+      width:100%;
+      flex-basis:100%;
+      margin-top:4px;
+    }
+    .searchInp{height:44px;font-size:16px}
+
+    .layoutToggle{display:inline-flex}
+
+    /* Spacious Apple-Wallet-style 1-col default on mobile */
+    .grid{
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+    .grid.compact{
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .grid.compact .glassCard{padding:11px 12px;border-radius:14px}
+    .grid.compact .emvChip{width:24px;height:18px}
+    .grid.compact .nfcIcon{display:none}
+    .grid.compact .vWord{font-size:12px}
+    .grid.compact .mcMark{width:26px;height:17px}
+    .grid.compact .cardNum{font-size:10.5px;letter-spacing:0.05em}
+    .grid.compact .cardLbl{font-size:7px}
+    .grid.compact .cardVal{font-size:9.5px;max-width:80px}
+
+    .formSplit, .detailWrap{
+      grid-template-columns:1fr;
+      gap:18px;
+    }
+    .previewCol{position:static}
+    .row2{flex-direction:column;gap:0}
+
+    .btn{min-height:46px;padding:11px 16px}
+    .btn.tiny{min-height:38px;padding:8px 13px}
+    .btn.icon{width:48px;height:48px}
+    .inp{height:48px;font-size:16px}
+    .panel{padding:18px 16px;border-radius:20px}
+    .cardNum{font-size:16px;letter-spacing:0.1em}
+    .cardNum.lg{font-size:16.5px;letter-spacing:0.1em}
+    .otpDigits{gap:6px}
+    .otpDigits span{height:52px;font-size:21px}
+    #otpBtn{min-height:50px}
+  }
+</style>
+</head>
+<body>
+  <!-- Ambient Monochrome Liquid Light & Grain -->
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <!-- Floating Sticky Liquid Glass Topbar -->
+    <header class="topbar">
+      <div class="brandWrap" id="brandHome" role="button" tabindex="0" aria-label="Go to dashboard">
+        <span class="statusDot" aria-hidden="true"></span>
+        <h1 class="privacyLogo">PRIVACY</h1>
+      </div>
+      <div class="topActions">
+        <div class="searchWrap" id="searchWrap" hidden>
+          <span class="searchIcon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="searchInp" class="searchInp" type="search" placeholder="Search cards..." autocomplete="off" aria-label="Search cards">
+          <button id="searchClear" class="searchClear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+        <button class="btn primary" id="btnAdd" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Add Card</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="viewDash">
+      <div class="sectionHead">
+        <div class="sectionLeft">
+          <span class="panelTitle">Vault</span>
+          <span class="count" id="count">0</span>
+        </div>
+        <div class="sectionRight">
+          <button class="btn tiny layoutToggle" id="btnLayout" type="button" title="Toggle grid density" aria-label="Toggle grid density">
+            <svg id="layoutIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button class="btn tiny ghost" id="btnWipe" type="button" hidden>Clear all</button>
+        </div>
+      </div>
+
+      <div id="grid" class="grid"></div>
+
+      <div id="empty" class="empty">
+        <div class="emptyIcon">
+          <svg viewBox="0 0 72 48" width="72" height="48" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="2" width="68" height="44" rx="9" opacity=".5"/>
+            <line x1="2" y1="16" x2="70" y2="16" opacity=".35"/>
+            <rect x="12" y="29" width="22" height="5" rx="2.5" fill="currentColor" opacity=".35" stroke="none"/>
+          </svg>
+        </div>
+        <h3 id="emptyTitle">Your vault is empty</h3>
+        <p id="emptyDesc">Create a virtual Visa or Mastercard to get started.</p>
+        <button class="btn primary" id="emptyAddBtn" type="button">+ Add Card</button>
+      </div>
+    </section>
+
+    <!-- ADD CARD FORM VIEW -->
+    <section id="viewForm" hidden>
+      <button class="btn tiny ghost backBtn" id="btnCancel" type="button">&larr; Back to vault</button>
+      <div class="formSplit">
+        <!-- Live Interactive 3D Card Preview -->
+        <div class="previewCol">
+          <div class="cardStage">
+            <div class="flip" id="prevFlip" title="Click to flip preview">
+              <div class="face front glassCard visa" id="prevFront">
+                <div class="cardTop">
+                  <div class="chipGroup">
+                    <span class="emvMount"></span>
+                    <span class="nfcMount"></span>
+                  </div>
+                  <span id="prevBadgeFront"></span>
+                </div>
+                <div class="cardNum lg" id="prevNum">•••• •••• •••• ••••</div>
+                <div class="cardFoot">
+                  <div class="cardMeta"><span class="cardLbl">Cardholder</span><span class="cardVal" id="prevHolder">CARDHOLDER</span></div>
+                  <div class="cardMeta"><span class="cardLbl">Valid Thru</span><span class="cardVal" id="prevExp">01/30</span></div>
+                </div>
+              </div>
+              <div class="face back glassCard visa" id="prevBack">
+                <div class="stripe"></div>
+                <div class="cvvBand">
+                  <div class="sigStrip"></div>
+                  <div class="cvvWrap"><span class="cvvLabel">CVV</span><span class="cvvBox" id="prevCvv">000</span></div>
+                </div>
+                <div class="backFoot">
+                  <span id="prevBadgeBack"></span>
+                  <span class="micro">Issued by PRIVACY</span>
+                </div>
+              </div>
+            </div>
+            <div class="stageBar">
+              <p class="flipHint">Live preview &middot; auto-flips on CVV</p>
+              <button class="btn tiny" id="btnPrevFlip" type="button">Flip</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glass Form Controls -->
+        <div class="panel">
+          <div class="panelHead">
+            <span class="panelTitle">New virtual card</span>
+            <div class="brandPick" id="brandPick">
+              <button class="brandBtn active" type="button" data-brand="visa" aria-label="Visa"><span class="vWord">VISA</span></button>
+              <button class="brandBtn" type="button" data-brand="mastercard" aria-label="Mastercard">
+                <svg class="mcMark" viewBox="0 0 44 28"><circle cx="17" cy="14" r="10" fill="rgba(255,255,255,0.78)"/><circle cx="27" cy="14" r="10" fill="rgba(255,255,255,0.36)"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fName">Cardholder name</label>
+            <input id="fName" class="inp" placeholder="JOHN DOE" maxlength="26" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="fNum">Card number</label>
+            <div class="row">
+              <input id="fNum" class="inp mono" inputmode="numeric" placeholder="•••• •••• •••• ••••" autocomplete="off">
+              <button class="btn icon" id="fDice" type="button" title="Generate new number" aria-label="Generate new number">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+            </div>
+            <span class="hint" id="luhnHint">Luhn checksum valid</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label>Expiry</label>
+              <div class="row">
+                <select id="fMon" class="inp" aria-label="Expiry month"></select>
+                <select id="fYear" class="inp" aria-label="Expiry year"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fCvv">CVV</label>
+              <div class="row">
+                <input id="fCvv" class="inp mono" inputmode="numeric" maxlength="4" autocomplete="off">
+                <button class="btn icon" id="fCvvDice" type="button" title="Generate new CVV" aria-label="Generate new CVV">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn primary wide" id="btnSave" type="button">Save card to vault</button>
+          <p class="hint center warn" id="formErr"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD DETAIL VIEW -->
+    <section id="viewDetail" hidden>
+      <button class="btn tiny ghost backBtn" id="btnBack" type="button">&larr; Back to vault</button>
+      <div class="detailWrap">
+        <div class="cardStage">
+          <div class="flip" id="flip">
+            <div class="face front glassCard" id="faceFront">
+              <div class="cardTop">
+                <div class="chipGroup">
+                  <span class="emvMount"></span>
+                  <span class="nfcMount"></span>
+                </div>
+                <span id="badgeFront"></span>
+              </div>
+              <div class="cardNum lg" id="dNumber"></div>
+              <div class="cardFoot">
+                <div class="cardMeta"><span class="cardLbl">Cardholder</span><span class="cardVal" id="dHolder"></span></div>
+                <div class="cardMeta"><span class="cardLbl">Valid Thru</span><span class="cardVal" id="dExp"></span></div>
+              </div>
+            </div>
+            <div class="face back glassCard" id="faceBack">
+              <div class="stripe"></div>
+              <div class="cvvBand">
+                <div class="sigStrip"></div>
+                <div class="cvvWrap"><span class="cvvLabel">CVV</span><span class="cvvBox" id="dCvv"></span></div>
+              </div>
+              <div class="backFoot">
+                <span id="badgeBack"></span>
+                <span class="micro">Issued by PRIVACY</span>
+              </div>
+            </div>
+          </div>
+          <div class="stageBar">
+            <p class="flipHint">Tap card to flip &amp; reveal CVV</p>
+            <button class="btn tiny" id="btnFlipCard" type="button">Flip card</button>
+          </div>
+        </div>
+
+        <div class="infoCol">
+          <div class="panel tight">
+            <span class="panelTitle sm">Card information</span>
+            <div class="infoList" id="infoList"></div>
+            <div class="actionRow">
+              <button class="btn tiny" id="btnCopyNum" type="button">Copy number</button>
+              <button class="btn tiny danger" id="btnDel" type="button">Delete</button>
+            </div>
+          </div>
+
+          <div class="panel tight">
+            <div class="otpHead">
+              <span class="panelTitle sm">One-time code</span>
+              <div class="otpRingWrap">
+                <svg class="otpSvg" viewBox="0 0 36 36">
+                  <circle class="otpTrack" cx="18" cy="18" r="16"/>
+                  <circle class="otpProgress" id="otpProgress" cx="18" cy="18" r="16"/>
+                </svg>
+                <span class="otpRingTxt" id="ringTxt">&#10003;</span>
+              </div>
+            </div>
+            <div class="otpDigits" id="otpDigits" title="Tap to copy OTP">
+              <span>&ndash;</span><span>&ndash;</span><span>&ndash;</span><span>&ndash;</span><span>&ndash;</span><span>&ndash;</span>
+            </div>
+            <button class="btn primary wide" id="otpBtn" type="button">Generate OTP</button>
+            <p class="hint center" id="otpNote">6 digits, 60 second cooldown.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Liquid Glass Confirm Modal -->
+  <div class="modalBackdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modalCard">
+      <h3 class="modalTitle" id="modalTitle">Confirm action</h3>
+      <p class="modalDesc" id="modalDesc"></p>
+      <div class="modalActions">
+        <button class="btn" id="modalCancel" type="button">Cancel</button>
+        <button class="btn primary" id="modalConfirm" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Glass Pill Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* Preserved exact localStorage keys & cooldown */
+  var KEY = 'cardvault_cards_v1';
+  var OPEN_KEY = 'cardvault_open_id_v1';
+  var COOLDOWN = 60000;
+  var RING_CIRC = 2 * Math.PI * 16; /* ~100.53 */
+
+  var $ = function(s){ return document.querySelector(s); };
+  var cards = [];
+  var openId = null;
+  var brand = 'visa';
+  var timer = null;
+  var flipOn = false;
+  var prevFlipOn = false;
+  var formNum = '';
+  var formCvv = '';
+  var searchQuery = '';
+  var compactMobile = false;
+  var pendingConfirm = null;
+
+  /* Inline Monochrome Metallic EMV Chip & Contactless NFC SVGs */
+  var EMV_SVG = '<svg class="emvChip" viewBox="0 0 42 30" fill="none">'
+    + '<defs><linearGradient id="chipMetal" x1="0" y1="0" x2="42" y2="30" gradientUnits="userSpaceOnUse">'
+    + '<stop offset="0%" stop-color="#f4f4f5"/><stop offset="45%" stop-color="#a1a1aa"/><stop offset="100%" stop-color="#52525b"/>'
+    + '</linearGradient></defs>'
+    + '<rect x="0.5" y="0.5" width="41" height="29" rx="5.5" fill="url(#chipMetal)" stroke="rgba(255,255,255,0.45)"/>'
+    + '<path d="M14 1v28M28 1v28M1 10h13M28 10h13M1 20h13M28 20h13M14 15h14" stroke="rgba(10,10,12,0.45)" stroke-width="1.1"/>'
+    + '</svg>';
+
+  var NFC_SVG = '<svg class="nfcIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
+    + '<path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"/><path d="M12 17a7.5 7.5 0 0 1 0-10"/><path d="M15.5 19.5a11 11 0 0 1 0-15"/>'
+    + '</svg>';
+
+  var COPY_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
+  /* Mount static EMV & NFC icons on preview and detail cards */
+  Array.prototype.forEach.call(document.querySelectorAll('.emvMount'), function(el){ el.innerHTML = EMV_SVG; });
+  Array.prototype.forEach.call(document.querySelectorAll('.nfcMount'), function(el){ el.innerHTML = NFC_SVG; });
+
+  /* Load persisted cards safely */
+  try {
+    cards = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (!Array.isArray(cards)) cards = [];
+  } catch (e) {
+    cards = [];
+  }
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(cards)); } catch (e) {}
+  }
+  function saveOpenId(id){
+    try {
+      if (id) localStorage.setItem(OPEN_KEY, id);
+      else localStorage.removeItem(OPEN_KEY);
+    } catch (e) {}
+  }
+
+  /* Utility functions (preserved exact Luhn & number generation) */
+  function ri(n){ return Math.floor(Math.random() * n); }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];
+    });
+  }
+  function grp(n){ return n.replace(/(.{4})/g, '$1 ').trim(); }
+  function checkDigit(p){
+    var s = 0, dbl = true;
+    for (var i = p.length - 1; i >= 0; i--) {
+      var d = +p[i];
+      if (dbl) { d *= 2; if (d > 9) d -= 9; }
+      s += d;
+      dbl = !dbl;
+    }
+    return (10 - (s % 10)) % 10;
+  }
+  function luhnOk(n){
+    var s = 0, dbl = false;
+    for (var i = n.length - 1; i >= 0; i--) {
+      var d = +n[i];
+      if (dbl) { d *= 2; if (d > 9) d -= 9; }
+      s += d;
+      dbl = !dbl;
+    }
+    return s % 10 === 0;
+  }
+  function genNumber(b, prefix){
+    var pre = prefix && prefix.length
+      ? prefix
+      : (b === 'visa' ? '4' : (Math.random() < 0.5 ? String(51 + ri(5)) : String(2221 + ri(500))));
+    var body = pre;
+    while (body.length < 15) body += ri(10);
+    return body + checkDigit(body);
+  }
+  function brandMark(b){
+    return b === 'visa'
+      ? '<span class="vWord">VISA</span>'
+      : '<svg class="mcMark" viewBox="0 0 44 28"><circle cx="17" cy="14" r="10" fill="rgba(255,255,255,0.78)"/><circle cx="27" cy="14" r="10" fill="rgba(255,255,255,0.36)"/></svg>';
+  }
+
+  /* Reliable clipboard copy (Clipboard API + execCommand fallback for iframes) */
+  function copyText(text, label){
+    var done = function(){ toast(label || 'Copied'); };
+    var fallback = function(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {
+        toast('Copy failed');
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function toast(m){
+    var t = $('#toast');
+    t.textContent = m;
+    t.classList.add('show');
+    clearTimeout(t._t);
+    t._t = setTimeout(function(){ t.classList.remove('show'); }, 1700);
+  }
+
+  /* Custom Liquid Glass Confirm Modal */
+  function askConfirm(title, desc, confirmLabel, onConfirm){
+    $('#modalTitle').textContent = title;
+    $('#modalDesc').textContent = desc;
+    $('#modalConfirm').textContent = confirmLabel || 'Confirm';
+    pendingConfirm = onConfirm;
+    $('#confirmModal').classList.add('show');
+  }
+  function closeConfirm(){
+    $('#confirmModal').classList.remove('show');
+    pendingConfirm = null;
+  }
+  $('#modalCancel').addEventListener('click', closeConfirm);
+  $('#confirmModal').addEventListener('click', function(e){
+    if (e.target === $('#confirmModal')) closeConfirm();
+  });
+  $('#modalConfirm').addEventListener('click', function(){
+    var fn = pendingConfirm;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  /* View Router */
+  function view(v){
+    $('#viewDash').hidden = v !== 'dash';
+    $('#viewForm').hidden = v !== 'form';
+    $('#viewDetail').hidden = v !== 'detail';
+    $('#searchWrap').hidden = v !== 'dash' || cards.length < 2;
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }
+
+  /* Pointer-tracking liquid glass sheen on desktop */
+  function attachSheen(el){
+    el.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+  ['#faceFront', '#faceBack', '#prevFront', '#prevBack'].forEach(function(sel){
+    attachSheen($(sel));
+  });
+
+  /* Dashboard Render with Search Filter */
+  function render(){
+    var q = searchQuery.trim().toLowerCase();
+    var filtered = q ? cards.filter(function(c){
+      return c.holder.toLowerCase().indexOf(q) !== -1
+        || c.number.slice(-4).indexOf(q) !== -1
+        || c.brand.toLowerCase().indexOf(q) !== -1;
+    }) : cards;
+
+    $('#count').textContent = q ? (filtered.length + '/' + cards.length) : cards.length;
+    $('#btnWipe').hidden = cards.length < 2;
+    if (!$('#viewDash').hidden) {
+      $('#searchWrap').hidden = cards.length < 2;
+    }
+
+    var isEmpty = filtered.length === 0;
+    $('#empty').classList.toggle('show', isEmpty);
+    if (isEmpty && q) {
+      $('#emptyTitle').textContent = 'No matching cards';
+      $('#emptyDesc').textContent = 'Try another name, brand, or last 4 digits.';
+      $('#emptyAddBtn').hidden = true;
+    } else {
+      $('#emptyTitle').textContent = 'Your vault is empty';
+      $('#emptyDesc').textContent = 'Create a virtual Visa or Mastercard to get started.';
+      $('#emptyAddBtn').hidden = false;
+    }
+
+    var grid = $('#grid');
+    grid.classList.toggle('compact', compactMobile);
+    grid.innerHTML = filtered.map(function(c, idx){
+      return '<div class="glassCard miniCard ' + c.brand + '" data-id="' + c.id + '" style="--i:' + idx + '">'
+        + '<div class="cardTop"><div class="chipGroup">' + EMV_SVG + NFC_SVG + '</div><span>' + brandMark(c.brand) + '</span></div>'
+        + '<div class="cardNum">' + c.number.slice(0, 4) + ' &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; ' + c.number.slice(-4) + '</div>'
+        + '<div class="cardFoot">'
+        + '<div class="cardMeta"><span class="cardLbl">Cardholder</span><span class="cardVal">' + esc(c.holder) + '</span></div>'
+        + '<div class="cardMeta"><span class="cardLbl">Valid</span><span class="cardVal">' + c.exp + '</span></div>'
+        + '</div></div>';
+    }).join('');
+
+    Array.prototype.forEach.call(grid.querySelectorAll('.miniCard'), function(el){
+      attachSheen(el);
+      el.addEventListener('click', function(){ open(el.dataset.id); });
+    });
+  }
+
+  /* OTP Timer & Rendering */
+  function startOtpTimer(){
+    clearInterval(timer);
+    timer = setInterval(paintOtp, 250);
+  }
+
+  function paintOtp(){
+    var c = cards.filter(function(x){ return x.id === openId; })[0];
+    if (!c) return;
+    var rem = c.otpAt ? Math.max(0, COOLDOWN - (Date.now() - c.otpAt)) : 0;
+    var active = !!c.otp && rem > 0;
+    var codeStr = c.otp || '------';
+
+    $('#otpDigits').innerHTML = codeStr.split('').map(function(d){
+      return '<span>' + (d === '-' ? '&ndash;' : d) + '</span>';
+    }).join('');
+    $('#otpDigits').classList.toggle('fresh', active);
+
+    var progress = active ? (rem / COOLDOWN) : 0;
+    $('#otpProgress').style.strokeDashoffset = (RING_CIRC * (1 - progress)).toFixed(2);
+    $('#ringTxt').textContent = active ? Math.ceil(rem / 1000) : '\u2713';
+
+    $('#otpBtn').disabled = active;
+    $('#otpBtn').textContent = active
+      ? 'Wait ' + Math.ceil(rem / 1000) + 's'
+      : (c.otp ? 'Generate new OTP' : 'Generate OTP');
+    $('#otpNote').textContent = active
+      ? 'Tap the 6-digit code to copy.'
+      : '6 digits, 60 second cooldown.';
+
+    if (!active && timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  /* Open Card Detail */
+  function open(id){
+    var c = cards.filter(function(x){ return x.id === id; })[0];
+    if (!c) return;
+    openId = id;
+    saveOpenId(id);
+    flipOn = false;
+    $('#flip').classList.remove('on');
+    view('detail');
+
+    ['#faceFront', '#faceBack'].forEach(function(s){
+      var el = $(s);
+      el.classList.remove('visa', 'mastercard');
+      el.classList.add(c.brand);
+    });
+    $('#badgeFront').innerHTML = brandMark(c.brand);
+    $('#badgeBack').innerHTML = brandMark(c.brand);
+    $('#dNumber').textContent = grp(c.number);
+    $('#dHolder').textContent = c.holder;
+    $('#dExp').textContent = c.exp;
+    $('#dCvv').textContent = c.cvv;
+
+    var rows = [
+      {k: 'Brand', v: c.brand === 'visa' ? 'Visa' : 'Mastercard'},
+      {k: 'Number', v: grp(c.number), copy: c.number, label: 'Copied number'},
+      {k: 'Checksum', v: luhnOk(c.number) ? 'Luhn valid' : '\u2014'},
+      {k: 'Cardholder', v: esc(c.holder), copy: c.holder, label: 'Copied cardholder'},
+      {k: 'Expiry', v: c.exp, copy: c.exp, label: 'Copied expiry'},
+      {k: 'CVV', v: c.cvv, copy: c.cvv, label: 'Copied CVV'},
+      {k: 'Issued', v: c.created}
+    ];
+
+    $('#infoList').innerHTML = rows.map(function(r, i){
+      var cls = r.copy ? 'iRow copyable' : 'iRow';
+      var dataAttr = r.copy ? ' data-idx="' + i + '"' : '';
+      return '<div class="' + cls + '"' + dataAttr + '>'
+        + '<span class="k">' + r.k + '</span>'
+        + '<span class="vWrap"><span class="v">' + r.v + '</span>'
+        + (r.copy ? '<span class="copyTag">' + COPY_ICON + '</span>' : '')
+        + '</span></div>';
+    }).join('');
+
+    Array.prototype.forEach.call($('#infoList').querySelectorAll('.iRow.copyable'), function(el){
+      el.addEventListener('click', function(){
+        var item = rows[+el.dataset.idx];
+        if (item && item.copy) copyText(item.copy, item.label);
+      });
+    });
+
+    paintOtp();
+    var rem = c.otpAt ? Math.max(0, COOLDOWN - (Date.now() - c.otpAt)) : 0;
+    if (rem > 0) startOtpTimer();
+  }
+
+  function back(){
+    openId = null;
+    saveOpenId(null);
+    clearInterval(timer);
+    timer = null;
+    view('dash');
+    render();
+  }
+
+  /* Form Helpers & Live Preview Sync */
+  function fillYears(){
+    var y = new Date().getFullYear(), out = '';
+    for (var i = 0; i < 11; i++) {
+      var yy = String(y + i).slice(-2);
+      out += '<option value="' + yy + '">' + yy + '</option>';
+    }
+    $('#fYear').innerHTML = out;
+    var m = '';
+    for (var j = 1; j <= 12; j++) {
+      var mm = String(j).padStart(2, '0');
+      m += '<option value="' + mm + '">' + mm + '</option>';
+    }
+    $('#fMon').innerHTML = m;
+  }
+
+  function updatePreview(){
+    ['#prevFront', '#prevBack'].forEach(function(s){
+      var el = $(s);
+      el.classList.remove('visa', 'mastercard');
+      el.classList.add(brand);
+    });
+    $('#prevBadgeFront').innerHTML = brandMark(brand);
+    $('#prevBadgeBack').innerHTML = brandMark(brand);
+    $('#prevNum').textContent = formNum ? grp(formNum) : '•••• •••• •••• ••••';
+    var nameVal = ($('#fName').value || '').trim().toUpperCase();
+    $('#prevHolder').textContent = nameVal || 'CARDHOLDER';
+    $('#prevExp').textContent = $('#fMon').value + '/' + $('#fYear').value;
+    $('#prevCvv').textContent = formCvv || '000';
+  }
+
+  function setPrevFlip(on){
+    prevFlipOn = !!on;
+    $('#prevFlip').classList.toggle('on', prevFlipOn);
+  }
+
+  function refreshForm(){
+    formNum = genNumber(brand, '');
+    $('#fNum').value = grp(formNum);
+    formCvv = String(ri(900) + 100);
+    $('#fCvv').value = formCvv;
+    var n = new Date();
+    $('#fMon').value = String(1 + ri(12)).padStart(2, '0');
+    $('#fYear').value = String(n.getFullYear() + 1 + ri(5)).slice(-2);
+    checkForm();
+    updatePreview();
+  }
+
+  function checkForm(){
+    var ok = formNum.length >= 13 && luhnOk(formNum);
+    $('#luhnHint').textContent = ok
+      ? 'Luhn checksum valid'
+      : (formNum.length < 13 ? 'Needs at least 13 digits' : 'Checksum invalid');
+    $('#luhnHint').classList.toggle('warn', !ok);
+    return ok;
+  }
+
+  /* Event Bindings */
+  function openAddForm(){
+    view('form');
+    setPrevFlip(false);
+    $('#fName').value = '';
+    $('#formErr').textContent = '';
+    refreshForm();
+    $('#fName').focus();
+  }
+
+  $('#btnAdd').addEventListener('click', openAddForm);
+  $('#emptyAddBtn').addEventListener('click', openAddForm);
+  $('#btnCancel').addEventListener('click', function(){ view('dash'); render(); });
+  $('#brandHome').addEventListener('click', back);
+  $('#brandHome').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') back(); });
+
+  $('#btnLayout').addEventListener('click', function(){
+    compactMobile = !compactMobile;
+    render();
+    toast(compactMobile ? 'Compact grid' : 'Wallet view');
+  });
+
+  $('#searchInp').addEventListener('input', function(e){
+    searchQuery = e.target.value;
+    $('#searchClear').classList.toggle('show', searchQuery.length > 0);
+    render();
+  });
+  $('#searchClear').addEventListener('click', function(){
+    searchQuery = '';
+    $('#searchInp').value = '';
+    $('#searchClear').classList.remove('show');
+    render();
+    $('#searchInp').focus();
+  });
+
+  $('#brandPick').addEventListener('click', function(e){
+    var b = e.target.closest('.brandBtn');
+    if (!b) return;
+    brand = b.dataset.brand;
+    Array.prototype.forEach.call($('#brandPick').querySelectorAll('.brandBtn'), function(x){
+      x.classList.toggle('active', x === b);
+    });
+    setPrevFlip(false);
+    refreshForm();
+  });
+
+  $('#fName').addEventListener('input', updatePreview);
+  $('#fName').addEventListener('focus', function(){ setPrevFlip(false); });
+  $('#fNum').addEventListener('focus', function(){ setPrevFlip(false); });
+  $('#fMon').addEventListener('change', updatePreview);
+  $('#fYear').addEventListener('change', updatePreview);
+  $('#fMon').addEventListener('focus', function(){ setPrevFlip(false); });
+  $('#fYear').addEventListener('focus', function(){ setPrevFlip(false); });
+  $('#fCvv').addEventListener('focus', function(){ setPrevFlip(true); });
+
+  $('#fNum').addEventListener('input', function(e){
+    formNum = e.target.value.replace(/\D/g, '').slice(0, 19);
+    e.target.value = grp(formNum);
+    checkForm();
+    updatePreview();
+  });
+  $('#fDice').addEventListener('click', function(){
+    formNum = genNumber(brand, '');
+    $('#fNum').value = grp(formNum);
+    checkForm();
+    setPrevFlip(false);
+    updatePreview();
+  });
+  $('#fCvv').addEventListener('input', function(e){
+    formCvv = e.target.value.replace(/\D/g, '').slice(0, 4);
+    e.target.value = formCvv;
+    updatePreview();
+  });
+  $('#fCvvDice').addEventListener('click', function(){
+    formCvv = String(ri(900) + 100);
+    $('#fCvv').value = formCvv;
+    setPrevFlip(true);
+    updatePreview();
+  });
+
+  $('#prevFlip').addEventListener('click', function(){ setPrevFlip(!prevFlipOn); });
+  $('#btnPrevFlip').addEventListener('click', function(){ setPrevFlip(!prevFlipOn); });
+
+  $('#btnSave').addEventListener('click', function(){
+    if (!checkForm()) {
+      $('#formErr').textContent = 'Fix the card number first.';
+      return;
+    }
+    var holder = ($('#fName').value.trim() || 'CARDHOLDER').toUpperCase().slice(0, 26);
+    var now = new Date();
+    cards.unshift({
+      id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + ri(9999)),
+      brand: brand,
+      number: formNum,
+      holder: holder,
+      exp: $('#fMon').value + '/' + $('#fYear').value,
+      cvv: formCvv || String(ri(900) + 100),
+      created: now.toLocaleDateString('en-GB', {day: '2-digit', month: 'short', year: 'numeric'}),
+      otp: null,
+      otpAt: 0
+    });
+    save();
+    toast('Card saved to vault');
+    open(cards[0].id);
+  });
+  $('#fName').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('#btnSave').click(); });
+
+  $('#btnBack').addEventListener('click', back);
+  function toggleDetailFlip(){
+    flipOn = !flipOn;
+    $('#flip').classList.toggle('on', flipOn);
+  }
+  $('#flip').addEventListener('click', toggleDetailFlip);
+  $('#btnFlipCard').addEventListener('click', toggleDetailFlip);
+
+  $('#btnCopyNum').addEventListener('click', function(){
+    var c = cards.filter(function(x){ return x.id === openId; })[0];
+    if (!c) return;
+    copyText(c.number, 'Copied number');
+  });
+
+  $('#btnDel').addEventListener('click', function(){
+    var c = cards.filter(function(x){ return x.id === openId; })[0];
+    if (!c) return;
+    askConfirm(
+      'Delete card?',
+      'Remove ' + c.holder + ' (\u2022\u2022\u2022\u2022 ' + c.number.slice(-4) + ') from this device? This cannot be undone.',
+      'Delete card',
+      function(){
+        cards = cards.filter(function(x){ return x.id !== openId; });
+        save();
+        toast('Card deleted');
+        back();
+      }
+    );
+  });
+
+  $('#btnWipe').addEventListener('click', function(){
+    askConfirm(
+      'Clear entire vault?',
+      'Delete all ' + cards.length + ' cards stored on this device? This cannot be undone.',
+      'Clear all',
+      function(){
+        cards = [];
+        searchQuery = '';
+        $('#searchInp').value = '';
+        $('#searchClear').classList.remove('show');
+        save();
+        saveOpenId(null);
+        toast('All cards deleted');
+        render();
+      }
+    );
+  });
+
+  $('#otpBtn').addEventListener('click', function(){
+    var c = cards.filter(function(x){ return x.id === openId; })[0];
+    if (!c) return;
+    if (c.otpAt && COOLDOWN - (Date.now() - c.otpAt) > 0) return;
+    c.otp = String(ri(900000) + 100000);
+    c.otpAt = Date.now();
+    save();
+    paintOtp();
+    startOtpTimer();
+    toast('OTP generated');
+  });
+
+  $('#otpDigits').addEventListener('click', function(){
+    var c = cards.filter(function(x){ return x.id === openId; })[0];
+    if (!c || !c.otp) return;
+    var rem = c.otpAt ? Math.max(0, COOLDOWN - (Date.now() - c.otpAt)) : 0;
+    if (rem > 0) copyText(c.otp, 'Copied OTP');
+  });
+
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && openId) paintOtp();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && $('#confirmModal').classList.contains('show')) {
+      closeConfirm();
+    }
+  });
+
+  /* Init */
+  fillYears();
+  render();
+  var lastOpen = null;
+  try { lastOpen = localStorage.getItem(OPEN_KEY); } catch (e) {}
+  if (lastOpen && cards.some(function(x){ return x.id === lastOpen; })) {
+    open(lastOpen);
+  }
+})();
+</script>
+</body>
+</html>
